@@ -137,7 +137,7 @@ def main():
     run_command("git init", cwd=project_name)
 
     print(f"✅ Created {project_name} with package {package_name}")
-    print(f"📁 cd {lower_project_name} && ./shell.sh")
+    print(f"📁 cd {lower_project_name}/scripts && ./shell.sh")
 
 
 if __name__ == "__main__":
