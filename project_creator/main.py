@@ -87,13 +87,14 @@ def main():
             print("Project name is required!")
             sys.exit(1)
 
-    upper_project_name = project_name[0].upper() + project_name[1:]
     lower_project_name = project_name[0].lower() + project_name[1:]
+    cleaned_project_name = project_name.replace("-", "").replace("_", "").capitalize()
+    lower_cleaned_project_name = cleaned_project_name.lower()
 
     # Get package name
     package_name = args.package
     if not package_name:
-        default_package = f"com.example.{lower_project_name}"
+        default_package = f"com.example.{lower_cleaned_project_name}"
         package_name = input(f"Package name (default: {default_package}): ").strip()
         if not package_name:
             package_name = default_package
@@ -113,7 +114,7 @@ def main():
 
     variables = Variables(
         [
-            Variable(old="ProjectName", new=upper_project_name),
+            Variable(old="ProjectName", new=cleaned_project_name),
             Variable(old="com.embabel.template", new=package_name, in_path=True),
         ]
     )
