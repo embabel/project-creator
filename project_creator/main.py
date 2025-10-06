@@ -134,7 +134,7 @@ def main():
 
     # Clean up git history and reinitialize
     shutil.rmtree(f"{lower_project_name}/.git")
-    run_command("git init", cwd=project_name)
+    run_command("git init", cwd=lower_project_name)
 
     print(f"✅ Created {project_name} with package {package_name}")
     print(f"📁 cd {lower_project_name} && ./shell.sh")
